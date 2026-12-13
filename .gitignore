@@ -1,0 +1,20 @@
+# build output
+build/
+.gradle/
+run/
+.mixin.out/
+
+# third-party dependency jars are not redistributed (see README)
+**/libs/*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db

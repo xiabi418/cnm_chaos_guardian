@@ -1,0 +1,49 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL="https://github.com/xiabi418/cnm_chaos_guardian/issues"
+
+[[mods]]
+modId="cnm_chaos_guardian"
+version="1.0.0"
+displayName="CNM Chaos Guardian"
+authors="xiabi418"
+description='''Freezes the Draconic Evolution Chaos Guardian in place and makes the guardian crystals on the obsidian pillars breakable by any damage type. Requires Draconic Evolution, BrandonsCore and CodeChickenLib.'''
+
+[[mixins]]
+    config="cnm_chaos_guardian.mixins.json"
+
+[[dependencies.cnm_chaos_guardian]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cnm_chaos_guardian]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cnm_chaos_guardian]]
+    modId="draconicevolution"
+    mandatory=true
+    versionRange="[3.1.2,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.cnm_chaos_guardian]]
+    modId="brandonscore"
+    mandatory=true
+    versionRange="[3.2.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.cnm_chaos_guardian]]
+    modId="codechickenlib"
+    mandatory=true
+    versionRange="[4.4.0,5.0.0)"
+    ordering="AFTER"
+    side="BOTH"

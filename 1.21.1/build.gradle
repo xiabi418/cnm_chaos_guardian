@@ -1,0 +1,50 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.140'
+}
+
+version = '1.0.0'
+group = 'com.cnm.chaosguardian'
+base { archivesName = 'cnm_chaos_guardian-1.21.1' }
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://neoforged.forgecdn.net/releases' }
+}
+
+// maven.neoforged.net is unreachable from this host; forgecdn mirrors the same layout.
+repositories.withType(MavenArtifactRepository).configureEach { repo ->
+    def u = repo.url.toString()
+    if (u.contains('maven.neoforged.net')) {
+        repo.url = u.replace('maven.neoforged.net', 'neoforged.forgecdn.net')
+    }
+}
+
+neoForge {
+    version = '21.1.220'
+}
+
+dependencies {
+    // Draconic Evolution and its hard dependencies (official-mapped jars).
+    compileOnly files('libs/Draconic-Evolution-1.21.1-3.1.4.633.jar')
+    compileOnly files('libs/CodeChickenLib-1.21.1-4.6.1.529.jar')
+    compileOnly files('libs/BrandonsCore-1.21.1-3.2.1.309.jar')
+}
+
+jar {
+    manifest {
+        attributes 'MixinConfigs': 'cnm_chaos_guardian.mixins.json'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+
